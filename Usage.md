@@ -10,8 +10,8 @@ connect to a MongoDB. In the application, users must configure client
 options and connection properties such as database name and collection name.
 
 ### Client Configuration
-Users must configure a client factory to send to each node in Spark. The
-client factory implementation provides support for all options supported by
+Users must configure a client provider to send to each node in Spark. The
+client provider implementation provides support for all options supported by
 [`MongoClientURI`](http://api.mongodb.org/java/current/com/mongodb/MongoClientURI.html)
 and any additional options supported by
 [`MongoClientOptions.Builder`](http://api.mongodb.org/java/current/com/mongodb/MongoClientOptions.Builder.html).
@@ -19,24 +19,24 @@ and any additional options supported by
 For example, one could specify a custom CodecRegistry for the client to use:
 
 ```java
-MongoClientFactory clientFactory =
-        new MongoSparkClientFactory(uri,
-                                    new MongoSparkClientOptionsBuilderInitializer(() -> {
-                                            Builder builder = new Builder();
-                                            builder.codecRegistry(myCodecRegistry);
-                                            return builder;
-                                        })
-                                    );
+MongoClientProvider clientProvider =
+        new MongoSparkClientProvider(uri,
+                                     new MongoSparkClientOptionsBuilderInitializer(() -> {
+                                             Builder builder = new Builder();
+                                             builder.codecRegistry(myCodecRegistry);
+                                             return builder;
+                                         })
+                                     );
 ```
 
 ### Collection Configuration
 RDDs can only be computed from single collections. Users must configure a
-collection factory to allow nodes to create connections for each partition's
+collection provider to allow nodes to create connections for each partition's
 calculation.
 
 ```java
-MongoCollectionFactory<Document> collectionFactory =
-        new MongoSparkCollectionFactory<>(Document.class, clientFactory, database, collection);
+MongoCollectionProvider<Document> collectionProvider =
+        new MongoSparkCollectionProvider<>(Document.class, clientProvider, database, collection);
 ```
 
 ## MongoSparkContext
@@ -59,18 +59,16 @@ be used to split collections. In the case of compound indexes, please use the
 minimal prefix index key. For example, `a` would be the minimal prefix key
 of the compound index `{"a" : 1, "b" : 1, "c" : 1}`.
 
-In order to efficiently pass collection factories to worker nodes, the API
-requires broadcasting collection factory variables before they can be used
-for calculating RDDs.
+In order to efficiently pass collection providers to worker nodes, the 
+implementation will broadcasting collection provider variables before
+through the Spark Context.
 
 Below is an example of initializing a `MongoSparkContext` and parallelizing an
 RDD:
 
 ```java
 MongoSparkContext msc = new MongoSparkContext(sparkConf);
-Broadcast<MongoCollectionFactory<Document>> broadcastCollectionFactory =
-        msc.broadcast(collectionFactory);
-JavaRDD<Document> jrdd = msc.parallelize(Document.class, broadcastCollectionFactory, splitKey);
+JavaRDD<Document> jrdd = msc.parallelize(Document.class, collectionProvider, splitKey);
 ```
 
 ## MongoRDD
@@ -82,7 +80,7 @@ parallelize call.
 
 ```java
 SparkContext sc = new SparkContext(sparkConf);
-MongoRDD<Document> rdd = new MongoRDD<>(sc, broadcastCollectionFactory, Document.class, splitKey);
+MongoRDD<Document> rdd = new MongoRDD<>(sc, collectionProvider, Document.class, splitKey);
 ```
 
 ## Writing to a Mongo Collection
@@ -90,5 +88,5 @@ RDDs may be written to Mongo collections through use of the `MongoWriter`
 class.
 
 ```java
-MongoWriter.writeToMongo(rdd, collectionFactory, isUpsert, isOrdered);
+MongoWriter.writeToMongo(rdd, collectionProvider, isUpsert, isOrdered);
 ```
