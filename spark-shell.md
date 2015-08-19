@@ -1,5 +1,3 @@
-# spark-shell
-
 This page describes how to use the connector interactively in the spark-shell.
 
 ## Setup
