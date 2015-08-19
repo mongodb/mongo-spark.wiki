@@ -20,13 +20,8 @@ For example, one could specify a custom CodecRegistry for the client to use:
 
 ```java
 MongoClientProvider clientProvider =
-        new MongoSparkClientProvider(uri,
-                                     new MongoSparkClientOptionsBuilderInitializer(() -> {
-                                             Builder builder = new Builder();
-                                             builder.codecRegistry(myCodecRegistry);
-                                             return builder;
-                                         })
-                                     );
+        new MongoSparkClientProvider(uri, new MongoSparkClientOptionsBuilderInitializer(() ->
+                                                  new Builder().codecRegistry(codecRegistry)));
 ```
 
 ### Collection Configuration
