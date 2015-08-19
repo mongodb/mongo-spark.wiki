@@ -1,5 +1,3 @@
-# Enron Emails
-
 This example accomplishes the same goal as the 
 [Enron Emails example for mongo-hadoop](https://github.com/mongodb/mongo-hadoop/wiki/Enron-Emails-Example).
 
