@@ -21,7 +21,7 @@ SQLContext sqlContext = new SQLContext(msc);
 
 StructType schema = SchemaProvider.getSchema(collectionProvider, 1000);
 
-JavaRDD<Row> rdd = msc.parallelize(Document.class, collectionProvider, "_id")
+JavaRDD<Row> rdd = msc.parallelize(Document.class, collectionProvider, splitKey)
                       .map(doc -> documentToRow(doc, schema));
 
 DataFrame frame = sqlContext.createDataFrame(rdd, schema);
