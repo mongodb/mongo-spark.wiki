@@ -37,10 +37,14 @@ import com.mongodb.spark.MongoSparkContext
 import com.mongodb.spark.MongoSparkClientProvider
 import com.mongodb.spark.MongoSparkCollectionProvider
 import org.bson.Document
+
+val sc = new SparkConf();
 val msc = new MongoSparkContext(sc)
+val splitKey = "_id"
+val uri = "mongodb://127.0.0.1/" //MongoDB connection format
 val clientProvider = new MongoSparkClientProvider(uri)
-val collectionProvider = new MongoSparkCollectionProvider(classOf[Document], clientProvider, database, collection)
-val rdd = msc.parallelize(classOf[Document], collectionProvider, splitKey).rdd
+val collectionProvider = new MongoSparkCollectionProvider(classOf[Document], clientProvider, "database", "collection")
+val rdd = msc.parallelize(classOf[Document], collectionProvider, splitKey ).rdd
 
 // apply transformations and actions to rdd...
 ```
