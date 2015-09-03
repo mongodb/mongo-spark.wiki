@@ -24,7 +24,7 @@ spark-shell --jars $MONGO_SPARK_HOME/build/libs/mongo-spark-1.0-SNAPSHOT-fat.jar
    When starting the shell, be sure to include the mongo-java-driver jar as a
    dependency.
 ```shell
-spark-shell --jars $MONGO_JAVA_DRIVER_JAR_PATH $MONGO_SPARK_HOME/build/libs/mongo-spark-1.0-SNAPSHOT.jar
+spark-shell --jars $MONGO_JAVA_DRIVER_JAR_PATH,$MONGO_SPARK_HOME/build/libs/mongo-spark-1.0-SNAPSHOT.jar
 ```
 
 ## Interactive Mode
