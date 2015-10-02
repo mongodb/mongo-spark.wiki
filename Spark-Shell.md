@@ -34,9 +34,9 @@ After launching the spark-shell, statements may be executed as in the scala inte
 For example:
 ```scala
 import com.mongodb.spark.MongoSparkContext
-import com.mongodb.spark.MongoSparkConf
 import com.mongodb.spark.MongoSparkClientProvider
 import com.mongodb.spark.MongoSparkCollectionProvider
+import org.apache.spark.MongoSparkConf
 import org.bson.Document
 
 val sc = new SparkConf();
