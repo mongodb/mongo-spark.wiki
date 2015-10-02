@@ -36,7 +36,7 @@ For example:
 import com.mongodb.spark.MongoSparkContext
 import com.mongodb.spark.MongoSparkClientProvider
 import com.mongodb.spark.MongoSparkCollectionProvider
-import org.apache.spark.MongoSparkConf
+import org.apache.spark.SparkConf
 import org.bson.Document
 
 val sc = new SparkConf();
