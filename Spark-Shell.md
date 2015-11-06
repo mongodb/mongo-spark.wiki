@@ -39,8 +39,8 @@ import com.mongodb.spark.MongoSparkCollectionProvider
 import org.apache.spark.SparkConf
 import org.bson.Document
 
-val sc = new SparkConf();
-val msc = new MongoSparkContext(sc)
+val conf = new SparkConf();
+val msc = new MongoSparkContext(conf)
 val splitKey = "_id"
 val uri = "mongodb://127.0.0.1/" //MongoDB connection format
 val clientProvider = new MongoSparkClientProvider(uri)
