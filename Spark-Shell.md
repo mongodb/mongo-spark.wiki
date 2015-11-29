@@ -40,6 +40,7 @@ import org.apache.spark.SparkConf
 import org.bson.Document
 
 val conf = new SparkConf();
+sc.stop() // shell can only have one sparkContext at a time
 val msc = new MongoSparkContext(conf)
 val splitKey = "_id"
 val uri = "mongodb://127.0.0.1/" //MongoDB connection format
