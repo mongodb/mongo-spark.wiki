@@ -9,12 +9,34 @@ Each document in the data set contains a single e-mail, including headers
 for sender and recipients. In this example we will build a list of the
 unique sender/recipient pairs, counting how many times each pair occurs.
 
-## Setup
+## Download and import dataset
 
 Obtain the dataset
 [here](http://mongodb-enron-email.s3-website-us-east-1.amazonaws.com/)
-and follow the instructions to import the dataset into MongoDB.
+and follow the instructions to import the dataset into MongoDB. Note MongoDB should be running on *localhost:27017* if you do not wish to change the example source code. 
 
+## Build the project & Run
+
+Go to mongo-spark directory and build all projects:
+
+    ./gradlew jar
+
+Then run the example using following command. Replace the spark jar with appropriate path. Spark can be obtained from here: [https://spark.apache.org/downloads.html](https://spark.apache.org/downloads.html)
+
+    java -cp /$PATH_TO_SPARK_DIR/lib/spark-assembly-1.5.2-hadoop2.6.0.jar:build/libs/mongo-spark-1.0-SNAPSHOT.jar:examples/enron/build/libs/enron-1.0-SNAPSHOT.jar com.mongodb.spark.examples.enron.EnronMail
+
+If everything works, you should be able to see a new collection **message_pairs** in your MongoDB: 
+
+	> use enron_mail
+	switched to db enron_mail
+	> db.message_pairs.find()
+	{ "_id" : { "f" : "technology.enron@enron.com", "t" : "pete.heintzelman@enron.com" }, "count" : 1 }
+	{ "_id" : { "f" : "hector.mcloughlin@enron.com", "t" : "mary.comello@enron.com" }, "count" : 1 }
+	{ "_id" : { "f" : "don.baughman@enron.com", "t" : "e-mail <.lucy@enron.com>" }, "count" : 1 }
+	{ "_id" : { "f" : "don.baughman@enron.com", "t" : "baughmanpatricia@hotmail.com" }, "count" : 1 }
+	{ "_id" : { "f" : "mary.solmonson@enron.com", "t" : "stephen.stock@enron.com" }, "count" : 2 }
+	...	
+	
 ## Code
 
 ```java
